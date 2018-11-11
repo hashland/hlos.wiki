@@ -2,6 +2,11 @@ The following hlos targets use the sunxi target:
 
 * Baikal Giant B
 
+One line upgrade with: 
+
+`curl cdn.hashland.cc/hlos/snapshots/targets/sunxi/cortexa7/upgrade.sh | sh`
+
+
 ## Sd Card Layout
 
 | start   | sector    | size  | usage                                            |
