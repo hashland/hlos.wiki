@@ -1,3 +1,9 @@
+The following hlos targets use the sunxi target:
+
+* Baikal Giant B
+
+## Sd Card Layout
+
 | start   | block offset | size  | usage                                            |
 |---------|--------------|-------|--------------------------------------------------|
 | 0K      | 0x0          | 8KB   | Unused, available for MBR (partition table etc.) |
