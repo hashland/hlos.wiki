@@ -28,14 +28,14 @@ One line upgrade with:
 
 ## MAC Address
 
-By default the MAC address for sunxi targets will be calculated based of the e-fuses in the CPU which are unique and set during manufacturing.
+By default the MAC address for sunxi targets will be calculated based on the e-fuses in the CPU which are unique and set during manufacturing.
 
 Code for generating the MAC address:
 
 ```
 uint8_t mac_addr[6];
 unsigned int sid[4];
-int i, ret;
+int ret;
 
 ret = sunxi_get_sid(sid);
 
@@ -53,5 +53,20 @@ if (ret == 0 && sid[0] != 0) {
     mac_addr[3] = (sid[3] >> 16) & 0xff;
     mac_addr[4] = (sid[3] >>  8) & 0xff;
     mac_addr[5] = (sid[3] >>  0) & 0xff;
+}
+```
+## Serial
+There is a serial number available which is calculated based on the e-fuses in the CPU which are unique and set during manufacturing.
+
+Code for generating the serial:
+
+```
+char serial_string[17] = { 0 };
+int ret;
+
+ret = sunxi_get_sid(sid);
+
+if (ret == 0 && sid[0] != 0) {
+    snprintf(serial_string, sizeof(serial_string), "%08x%08x", sid[0], sid[3]);
 }
 ```
