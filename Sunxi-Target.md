@@ -25,3 +25,33 @@ One line upgrade with:
 |---------|----------|-------|----------------|------------------------------------------|
 | 2048K   | 0x800    | 5MB   | /dev/mmcblk0p1 | FAT32 Boot partition                     |
 | 14336K  | 0x3800   | 256MB | /dev/mmcblk0p2 | Squashfs+F2FS overlay                    |
+
+## MAC Address
+
+By default the MAC address for sunxi targets will be calculated based of the e-fuses in the CPU which are unique and set during manufacturing.
+
+Code for generating the MAC address:
+
+```
+uint8_t mac_addr[6];
+unsigned int sid[4];
+int i, ret;
+
+ret = sunxi_get_sid(sid);
+
+if (ret == 0 && sid[0] != 0) {
+    sid[3] = crc32(0, (unsigned char *)&sid[1], 12);
+
+    /* Ensure the NIC specific bytes of the mac are not all 0 */
+    if ((sid[3] & 0xffffff) == 0)
+      sid[3] |= 0x800000;
+
+    /* Non OUI / registered MAC address */
+    mac_addr[0] = (0 << 4) | 0x02;
+    mac_addr[1] = (sid[0] >>  0) & 0xff;
+    mac_addr[2] = (sid[3] >> 24) & 0xff;
+    mac_addr[3] = (sid[3] >> 16) & 0xff;
+    mac_addr[4] = (sid[3] >>  8) & 0xff;
+    mac_addr[5] = (sid[3] >>  0) & 0xff;
+}
+```
