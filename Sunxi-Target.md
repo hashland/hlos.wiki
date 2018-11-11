@@ -67,6 +67,12 @@ int ret;
 ret = sunxi_get_sid(sid);
 
 if (ret == 0 && sid[0] != 0) {
+    sid[3] = crc32(0, (unsigned char *)&sid[1], 12);
+
+    /* Ensure the NIC specific bytes of the mac are not all 0 */
+    if ((sid[3] & 0xffffff) == 0)
+      sid[3] |= 0x800000;
+
     snprintf(serial_string, sizeof(serial_string), "%08x%08x", sid[0], sid[3]);
 }
 ```
