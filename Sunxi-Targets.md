@@ -18,5 +18,5 @@ The following hlos targets use the sunxi target:
 
 | start   | sector   | size  | name           | usage                                    |
 |---------|----------|-------|----------------|------------------------------------------|
-| 2048K   | 0x1000   | 5MB   | /dev/mmcblk0p1 | FAT32 Boot partition                     |
-| 14336K  | 0x7000   | 256MB | /dev/mmcblk0p2 | Squashfs+F2FS overlay                    |
+| 2048K   | 0x800    | 5MB   | /dev/mmcblk0p1 | FAT32 Boot partition                     |
+| 14336K  | 0x3800   | 256MB | /dev/mmcblk0p2 | Squashfs+F2FS overlay                    |
