@@ -56,7 +56,7 @@ if (ret == 0 && sid[0] != 0) {
 }
 ```
 ## Serial
-There is a serial number available which is calculated based on the e-fuses in the CPU which are unique and set during manufacturing.
+There is a serial number available which is calculated based on the Security ID (e-fuses) in the CPU which are unique and set during manufacturing.
 
 Code for generating the serial:
 
