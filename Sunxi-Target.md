@@ -28,7 +28,7 @@ One line upgrade with:
 
 ## MAC Address
 
-By default the MAC address for sunxi targets will be calculated based on the e-fuses in the CPU which are unique and set during manufacturing. If you upgrade from a legacy image you will have another MAC address but your old MAC address will be kept during upgrade. The original MAC address will be saved on the sd-card in the u-boot overlay environment. If you use an empty sd-card with a fresh image this information will be lost and you will get a new MAC address based on the CPU e-fuses (which will always stay the same).
+By default the MAC address for sunxi targets will be calculated based on the e-fuses in the CPU which are unique and set during manufacturing. If you upgrade from a legacy image you will have another MAC address but your old MAC address will be kept. The original MAC address will be saved on the sd-card in the u-boot overlay environment. If you use an empty sd-card with a fresh image this information will be lost and you will get a new MAC address based on the CPU e-fuses (which will always stay the same).
 
 Code for generating the MAC address:
 
