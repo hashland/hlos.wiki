@@ -102,3 +102,6 @@ run bootcmd_mmc0;
 sleep 60;
 reset;
 ```
+### Network boot
+
+U-Boot will always try to boot from network first, requesting an IP address via DHCP and try to load an compiled U-Boot script from the announced TFTP server with the filename 00-11-22-33-44-55.scr.uimg where 00-11-22-33-44-55 represents the MAC address of the device.
