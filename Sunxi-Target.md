@@ -81,14 +81,14 @@ if (ret == 0 && sid[0] != 0) {
 Default boot script:
 
 ```
-# read 128k startung at sector 0x440
+# read 128k starting at sector 0x440
 mmc read 0x41000000 0x440 0x100;
 
 # calculate crc checksum for the environment
 crc 0x41000004 0x1fffc 0x40fffffc:
 
 if cmp.l 0x41000000 0x40fffffc 0x1; then
-	echo "Found valid overlay u-boot env, regenerating environment";
+	echo "Found valid overlay u-boot environment, regenerating environment";
 	env default -a;
 	env import -b 0x41000004 0x1fffc;
 fi
