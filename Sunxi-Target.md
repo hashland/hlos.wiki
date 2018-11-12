@@ -25,56 +25,12 @@ One line upgrade with:
 | 2048K   | 0x800    | 5MB   | /dev/mmcblk0p1 | FAT32 Boot partition                     |
 | 14336K  | 0x3800   | 256MB | /dev/mmcblk0p2 | Squashfs+F2FS overlay                    |
 
-## MAC Address
+## MAC Address & Serial Number
 
-The MAC address for sunxi targets are calculated based on the Security ID (e-fuses) in the CPU which are unique and set during manufacturing. If you upgrade from a legacy image you will have another MAC address but your old MAC address will be kept on the sd-card in the u-boot overlay environment. If you ever use an empty sd-card with a fresh image this information will be lost and you will get a new MAC address based on the Security ID (which will always stay the same).
+The MAC address & Serial Number for sunxi targets are calculated based on the Security ID (e-fuses) in the CPU which are unique and set during manufacturing. If you upgrade from a legacy image you will have another MAC address but your old MAC address will be kept on the sd-card in the u-boot overlay environment. If you ever use an empty sd-card with a fresh image this information will be lost and you will get a new MAC address based on the Security ID (which will always stay the same).
 
-Code for generating the MAC address:
+[Here](https://github.com/hashland/hlos-packages/blob/master/sunxi-siddump/files/sunxi-siddump.c) is the reference code where you can see how the MAC address and Serial number are derived from the Security ID (e-fuses) 
 
-```
-uint8_t mac_addr[6];
-unsigned int sid[4];
-int ret;
-
-ret = sunxi_get_sid(sid);
-
-if (ret == 0 && sid[0] != 0) {
-    sid[3] = crc32(0, (unsigned char *)&sid[1], 12);
-
-    /* Ensure the NIC specific bytes of the mac are not all 0 */
-    if ((sid[3] & 0xffffff) == 0)
-      sid[3] |= 0x800000;
-
-    /* Non OUI / registered MAC address */
-    mac_addr[0] = (0 << 4) | 0x02;
-    mac_addr[1] = (sid[0] >>  0) & 0xff;
-    mac_addr[2] = (sid[3] >> 24) & 0xff;
-    mac_addr[3] = (sid[3] >> 16) & 0xff;
-    mac_addr[4] = (sid[3] >>  8) & 0xff;
-    mac_addr[5] = (sid[3] >>  0) & 0xff;
-}
-```
-## Serial
-There is a serial number available which is calculated based on the Security ID (e-fuses) in the CPU which are unique and set during manufacturing.
-
-Code for generating the serial:
-
-```
-char serial_string[17] = { 0 };
-int ret;
-
-ret = sunxi_get_sid(sid);
-
-if (ret == 0 && sid[0] != 0) {
-    sid[3] = crc32(0, (unsigned char *)&sid[1], 12);
-
-    /* Ensure the NIC specific bytes of the mac are not all 0 */
-    if ((sid[3] & 0xffffff) == 0)
-      sid[3] |= 0x800000;
-
-    snprintf(serial_string, sizeof(serial_string), "%08x%08x", sid[0], sid[3]);
-}
-```
 
 ## U-Boot
 
