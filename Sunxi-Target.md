@@ -29,29 +29,34 @@ One line upgrade with:
 
 The MAC address & Serial Number for sunxi targets are calculated based on the Security ID (e-fuses) in the CPU which are unique and set during manufacturing. If you upgrade from a legacy image you will have another MAC address but your old MAC address will be kept on the sd-card in the u-boot overlay environment. If you ever use an empty sd-card with a fresh image this information will be lost and you will get a new MAC address based on the Security ID (which will always stay the same).
 
-[Here](https://github.com/hashland/hlos-packages/blob/master/sunxi-siddump/files/sunxi-siddump.c) is the reference code where you can see how the MAC address and Serial number are derived from the Security ID (e-fuses) 
+[Here](https://github.com/hashland/hlos-packages/blob/master/sunxi-siddump/files/sunxi-siddump.c) is the reference code where you can see how the MAC address and serial number are derived from the Security ID (e-fuses).
 
 
 ## U-Boot
 
-Default boot script:
+Default boot command:
 
 ```
-# read 128k starting at sector 0x440
+# read from mmc 128k starting at sector 0x440
 mmc read 0x41000000 0x440 0x100;
 
-# calculate crc checksum for the environment
+# calculate crc checksum for the environment (starting at offset +4)
 crc 0x41000004 0x1fffc 0x40fffffc;
 
+# if crc was valid regenerate U-Boot environment and overlay this environment
 if cmp.l 0x41000000 0x40fffffc 0x1; then
 	echo Found valid overlay u-boot environment, regenerating environment;
 	env default -a;
 	env import -b 0x41000004 0x1fffc;
 fi;
 
+# set boot script filename to mac address (replaced : with -). e.g. 02-11-22-33-44-55.scr.uimg
 setexpr boot_script_dhcp gsub : - ${ethaddr}.scr.uimg;
 
+# try boot via network
 run bootcmd_dhcp;
+
+# try boot from mmc
 run bootcmd_mmc0;
 
 # if nothing worked, reset after one minute
