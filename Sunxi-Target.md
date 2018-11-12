@@ -88,12 +88,12 @@ mmc read 0x41000000 0x440 0x100;
 crc 0x41000004 0x1fffc 0x40fffffc;
 
 if cmp.l 0x41000000 0x40fffffc 0x1; then
-	echo "Found valid overlay u-boot environment, regenerating environment";
+	echo Found valid overlay u-boot environment, regenerating environment;
 	env default -a;
 	env import -b 0x41000004 0x1fffc;
 fi;
 
-setexpr boot_script_dhcp gsub  ":" "" ${ethaddr}.scr.uimg;
+setexpr boot_script_dhcp gsub : - ${ethaddr}.scr.uimg;
 
 run bootcmd_dhcp;
 run bootcmd_mmc0;
