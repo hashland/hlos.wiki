@@ -98,4 +98,8 @@ if dhcp ${scriptaddr}; then source ${scriptaddr}; fi;
 
 # boot from sd card
 run bootcmd_mmc0;
+
+# if nothing worked, reset after one minute
+sleep 60;
+reset;
 ```
