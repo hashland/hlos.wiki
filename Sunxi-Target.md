@@ -27,7 +27,7 @@ One line upgrade with:
 
 ## MAC Address & Serial Number
 
-The MAC address & serial number for sunxi targets are calculated based on the Security ID (e-fuses) in the CPU which is unique and set during manufacturing. If you upgrade from a legacy image you will have a different MAC address but your old MAC address will be migrated and kept on the sd-card in the u-boot overlay environment. If you ever use an empty sd-card with a fresh image this information will be lost and you will get a new MAC address based on the CPU Security ID (which will always stay the same).
+The MAC address & serial number for sunxi targets are calculated based on the Security ID (e-fuses) in the CPU which is unique and set during manufacturing. If you upgrade from a legacy image you will have a different MAC address but your old MAC address will be migrated and kept on the sd-card in the u-boot overlay environment. If you ever use an empty sd-card with a fresh image this information will be lost and a new MAC address based on the CPU Security ID will be generated (which will always stay the same).
 
 This generated MAC address will be properly marked as private MAC address (which can be identified by having the second least significant bit of the most significant byte set, e.g. begins with 02:) because the sunxi devices do not have a OUI (Organizationally Unique Identifier).
 
