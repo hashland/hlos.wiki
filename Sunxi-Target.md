@@ -31,7 +31,7 @@ The MAC address & serial number for sunxi targets are calculated based on the Se
 
 This generated MAC address will be properly marked as private MAC address (which can be identified by having the second least significant bit of the most significant byte set, e.g. begins with 02:) because the sunxi devices do not have a OUI (Organizationally Unique Identifier).
 
-[Here](https://github.com/hashland/hlos-packages/blob/master/sunxi-siddump/files/sunxi-siddump.c) is the reference code where you can see how the MAC address and serial number are derived from the Security ID (e-fuses).
+[Here](https://github.com/hashland/hlos-packages/blob/master/sunxi-siddump/files/sunxi-siddump.c) is the reference code where you can see how the MAC address and serial number are derived from the CPU Security ID (e-fuses).
 
 
 ## U-Boot
