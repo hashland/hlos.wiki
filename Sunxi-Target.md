@@ -97,5 +97,5 @@ fi
 if dhcp ${scriptaddr}; then source ${scriptaddr}; fi;
 
 # boot from sd card
-run bootcmd_mmc0
+run bootcmd_mmc0;
 ```
