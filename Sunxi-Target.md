@@ -93,10 +93,9 @@ if cmp.l 0x41000000 0x40fffffc 0x1; then
 	env import -b 0x41000004 0x1fffc;
 fi;
 
-# try to boot from network
-if dhcp ${scriptaddr}; then source ${scriptaddr} :${ethaddr}.scr.uimg; fi;
+setexpr boot_script_dhcp gsub  ":" "" ${ethaddr}.scr.uimg;
 
-# boot from sd card
+run bootcmd_dhcp;
 run bootcmd_mmc0;
 
 # if nothing worked, reset after one minute
