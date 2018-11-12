@@ -85,16 +85,16 @@ Default boot script:
 mmc read 0x41000000 0x440 0x100;
 
 # calculate crc checksum for the environment
-crc 0x41000004 0x1fffc 0x40fffffc:
+crc 0x41000004 0x1fffc 0x40fffffc;
 
 if cmp.l 0x41000000 0x40fffffc 0x1; then
 	echo "Found valid overlay u-boot environment, regenerating environment";
 	env default -a;
 	env import -b 0x41000004 0x1fffc;
-fi
+fi;
 
 # try to boot from network
-if dhcp ${scriptaddr}; then source ${scriptaddr}; fi;
+if dhcp ${scriptaddr}; then source ${scriptaddr} :${ethaddr}.scr.uimg; fi;
 
 # boot from sd card
 run bootcmd_mmc0;
