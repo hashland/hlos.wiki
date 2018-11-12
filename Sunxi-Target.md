@@ -9,15 +9,14 @@ One line upgrade with:
 
 ## Sd Card Layout
 
-| start   | sector    | size  | usage                                            |
-|---------|-----------|-------|--------------------------------------------------|
-| 0K      | 0x0       | 8KB   | Unused, available for MBR (partition table etc.) |
-| 8K      | 0x10      | 32KB  | Initial SPL loader                               |
-| 40K     | 0x80      | 504KB | U-Boot                                           |
-| 544K    | 0x440     | 128KB | Reserved for U-Boot environment but unused       |
-| 672K    | 0x540     | 128KB | U-Boot overlay environment                       |
-| 800K    | 0x640     | 224KB | unused                                           |
-| 1024K   | 0x800     | -     | Free for partitions                              |
+| start   | sector    | size  | usage                                                                |
+|---------|-----------|-------|----------------------------------------------------------------------|
+| 0K      | 0x0       | 8KB   | Unused, available for MBR (partition table etc.)                     |
+| 8K      | 0x10      | 32KB  | Initial SPL loader                                                   |
+| 40K     | 0x80      | 504KB | U-Boot                                                               |
+| 544K    | 0x440     | 128KB | U-Boot environment overlay (will be merged with default environment) |
+| 672K    | 0x540     | 352KB | reserved                                                             |
+| 1024K   | 0x800     | -     | Free for partitions                                                  |
 
 ## Partition Layout
 
@@ -82,8 +81,8 @@ if (ret == 0 && sid[0] != 0) {
 Default boot script:
 
 ```
-# read 128k startung at sector 0x540
-mmc read 0x41000000 0x540 0x100;
+# read 128k startung at sector 0x440
+mmc read 0x41000000 0x440 0x100;
 
 # calculate crc checksum for the environment
 crc 0x41000004 0x1fffc 0x40fffffc:
