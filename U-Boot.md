@@ -24,7 +24,7 @@ CONFIG_CLK_SUN8I_H3=y
 CONFIG_CMD_SF=y
 CONFIG_CMD_SPI=y
 CONFIG_CMD_FLASH=y
-​```
+```
 
 ## How to create a patch for U-Boot
 
