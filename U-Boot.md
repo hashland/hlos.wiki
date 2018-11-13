@@ -1,6 +1,6 @@
 ## sunxi spi flash support
 
-In mainline U-Boot there is currently very basic support for the internal SPI flash (basicly only loading U-Boot from it). There is however a WIP `clk` branch in the [denx git repository](http://git.denx.de/?p=u-boot/u-boot-sunxi.git;a=shortlog;h=refs/heads/clk) which integrates the full SPI flash driver model for U-Boot.
+In mainline U-Boot there is currently very basic support for the internal SPI flash (basicly only loading U-Boot from it). There is a WIP `clk` branch in the [denx git repository](http://git.denx.de/?p=u-boot/u-boot-sunxi.git;a=shortlog;h=refs/heads/clk) which integrates the full SPI flash driver model for U-Boot.
 
 This is however not used at the moment because we will wait until this branch is mainlined.
 
