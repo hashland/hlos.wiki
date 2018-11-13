@@ -27,4 +27,4 @@ make package/uboot-sunxi/update V=s
 
 #rebuild package
 make package/uboot-sunxi/{clean,compile} package/index V=s
-​```
+```
