@@ -1,6 +1,6 @@
 ## PHP mime type patch
 
-There is a patch for delivering PHP files with mime type text/html. The only reason for this is to display a success message when you upgrade from a legacy image because hlos does not use any php.
+There is a patch for delivering PHP files with mime type text/html. The only reason for this is to display a success message when you upgrade from a legacy image because hlos does not use any PHP.
 
 
 ## How to create a patch for uhttpd
