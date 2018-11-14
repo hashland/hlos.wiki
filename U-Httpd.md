@@ -32,4 +32,4 @@ make package/network/services/uhttpd/update V=s
 
 #rebuild package
 make package/network/services/uhttpd/{clean,compile} package/index V=s
-​```
+```
